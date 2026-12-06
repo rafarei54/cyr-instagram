@@ -1,0 +1,6 @@
+{"tarjetas":[
+{"tipo":"foto","foto":"fotos/b1.png","pos":"50% 35%","chip":"¿QUERÉS VENDER?","titulo":"¿TU CASA LLEVA MESES PUBLICADA Y <span class=\"mk cel\">NADIE LLAMA</span>?","size":72},
+{"tipo":"texto","titulo":"El problema casi nunca es la casa.","texto":"Es el precio de salida y cómo se muestra. Con cuatro fotos del celular y un aviso en un portal, la propiedad se pierde entre cientos.","texto_top":470,"size":78,"oscura":true},
+{"tipo":"mitad","foto":"fotos/b2.png","pos":"50% 50%","titulo":"Así la trabajamos:","texto":"Precio con datos reales · Fotos y video profesionales · Difusión en redes y portales · Filtramos curiosos antes de cada visita","texto_top":680,"size":62},
+{"tipo":"texto","titulo":"Nuestro objetivo es venderla en <span class=\"mk cel\">90 días</span>.","texto":"Te acompañamos en todo el proceso, de la tasación a la escritura, con un mismo equipo.","texto_top":520,"size":76},
+{"tipo":"cta","titulo":"HABLEMOS DE TU PROPIEDAD","texto":"Dejanos tus datos y te llamamos para una tasación sin costo.","boton":"QUIERO VENDER"}]}
