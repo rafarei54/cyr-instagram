@@ -19,9 +19,9 @@ def fimg(k,top,h,pos='50% 50%'):
     return f'<img src="file://{p}" style="position:absolute;left:0;top:{top}px;width:1080px;height:{h}px;object-fit:cover;object-position:{pos}">'
 def frame(bg,fg,n,inner,dark=False):
     dots=''.join(f'<div style="width:{46 if i==n else 14}px;height:14px;border-radius:7px;background:{(TER if i==n else ("#555" if dark else "#CFCBC2"))}"></div>' for i in range(1,T+1))
-    return (f'<div class="s" style="background:{bg};color:{fg}"><div style="position:absolute;left:80px;top:72px;display:flex;align-items:center;gap:14px">'
+    return (f'<div class="s" style="background:{bg};color:{fg}">'+inner+f'<div style="position:absolute;left:80px;top:72px;display:flex;align-items:center;gap:14px">'
       f'<div style="background:{TER};color:#fff;font-weight:800;font-size:20px;letter-spacing:5px;padding:10px 16px 9px">HISTORIAS DE LA INMO</div>'
-      f'<div style="font-weight:700;font-size:20px;letter-spacing:5px;color:{CEL if dark else GR}">CASO {N}</div></div>'+inner+
+      f'<div style="background:{INK};color:#fff;font-weight:700;font-size:20px;letter-spacing:5px;padding:10px 14px 9px">CASO {N}</div></div>'
       f'<div style="position:absolute;left:80px;right:80px;bottom:70px;display:flex;justify-content:space-between;align-items:center"><div style="display:flex;gap:10px">{dots}</div>'
       f'<div style="font-weight:800;font-size:20px;letter-spacing:3px;color:{CEL if dark else INK}">CALLEJAS &amp; REIMUNDO</div></div></div>')
 def story(n,s):
