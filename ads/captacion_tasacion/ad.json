@@ -1,5 +1,43 @@
-{"tarjetas":[
-{"tipo":"foto","foto":"fotos/a1.png","pos":"50% 40%","chip":"PROPIETARIOS","titulo":"¿CUÁNTO VALE <span class=\"mk cel\">HOY</span> TU CASA?","bajada":"Te lo decimos con datos reales de tu zona. Sin costo.","size":86},
-{"tipo":"texto","num":"01","titulo":"Comparamos con lo que <span class=\"mk cel\">se vende</span>, no con lo que se publica.","texto":"Los precios de los portales suelen estar inflados. Nosotros miramos operaciones reales en tu barrio.","texto_top":620,"size":64},
-{"tipo":"texto","num":"02","titulo":"Un precio que <span class=\"mk ter\">vende</span>, no uno que suene lindo.","texto":"Publicar caro y bajar después desgasta la propiedad. Arrancar bien ahorra meses.","texto_top":620,"size":64,"oscura":true},
-{"tipo":"cta","titulo":"PEDÍ TU TASACIÓN SIN COSTO","texto":"Dejanos tus datos y te contactamos para coordinar la visita.","boton":"QUIERO MI TASACIÓN"}]}
+{
+"tarjetas": [
+{
+"tipo": "foto",
+"foto": "fotos/a1.png",
+"pos": "50% 40%",
+"chip": "PROPIETARIOS",
+"titulo": "¿CUÁNTO VALE <span class=\"mk cel\">HOY</span> TU CASA?",
+"bajada": "Te lo decimos con datos reales de tu zona. Sin costo.",
+"size": 86
+},
+{
+"tipo": "texto",
+"num": "01",
+"titulo": "Comparamos con lo que <span class=\"mk cel\">se vende</span>, no con lo que se publica.",
+"texto": "Los precios de los portales suelen estar inflados. Nosotros miramos operaciones reales en tu barrio.",
+"texto_top": 620,
+"size": 64
+},
+{
+"tipo": "texto",
+"num": "02",
+"titulo": "Un precio que <span class=\"mk ter\">vende</span>, no uno que suene lindo.",
+"texto": "Publicar caro y bajar después desgasta la propiedad. Arrancar bien ahorra meses.",
+"texto_top": 620,
+"size": 64,
+"oscura": true
+},
+{
+"tipo": "cta",
+"titulo": "PEDÍ TU TASACIÓN SIN COSTO",
+"texto": "Dejanos tus datos y te contactamos para coordinar la visita.",
+"boton": "QUIERO MI TASACIÓN",
+"foto": "fotos/a2.jpg",
+"pos": "50% 30%",
+"foto_h": 500,
+"titulo_top": 510,
+"size": 72,
+"texto_top": 690,
+"boton_top": 810
+}
+]
+}

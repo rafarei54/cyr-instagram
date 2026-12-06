@@ -43,7 +43,12 @@ for n,t in enumerate(C['tarjetas'],1):
         h+=''.join(f'<div style="display:flex;gap:24px;align-items:flex-start"><div style="flex:none;width:60px;height:60px;background:{TER};color:#fff;font-family:AB;font-size:32px;display:flex;align-items:center;justify-content:center">{i}</div><div style="font-weight:700;font-size:34px;line-height:1.3;padding-top:8px">{x}</div></div>' for i,x in enumerate(t['items'],1))+'</div>'
         S.append(f'<div class="s" style="background:{PAP};color:{INK}">{h}{brand(False,n)}</div>')
     elif k=='cta':
-        h=f'<div class="h" style="position:absolute;left:70px;right:70px;top:170px;color:#fff;font-size:{t.get("size",88)}px">{t["titulo"]}</div>'
+        h=''
+        if t.get('foto'):  # foto arriba que se funde en el fondo oscuro
+            p=os.path.join(OUT,t['foto']);fh=t.get('foto_h',500)
+            h+=f'<img src="file://{p}" style="position:absolute;left:0;top:0;width:1080px;height:{fh}px;object-fit:cover;object-position:{t.get("pos","50% 50%")}">'
+            h+=f'<div style="position:absolute;left:0;top:{fh-160}px;width:1080px;height:161px;background:linear-gradient(180deg,rgba(17,17,17,0),#111)"></div>'
+        h+=f'<div class="h" style="position:absolute;left:70px;right:70px;top:{t.get("titulo_top",170)}px;color:#fff;font-size:{t.get("size",88)}px">{t["titulo"]}</div>'
         h+=f'<div style="position:absolute;left:70px;right:90px;top:{t.get("texto_top",560)}px;font-weight:500;font-size:34px;line-height:1.45;color:#CFCBC2">{t["texto"]}</div>'
         h+=f'<div style="position:absolute;left:70px;top:{t.get("boton_top",760)}px;background:{CEL};color:{INK};font-weight:800;font-size:30px;letter-spacing:3px;padding:20px 30px 18px">{t["boton"]} →</div>'
         S.append(f'<div class="s" style="background:{INK}">{h}{brand(True,n)}</div>')
