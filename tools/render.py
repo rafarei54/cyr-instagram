@@ -1,6 +1,9 @@
 # Uso: python3 tools/render.py casos/NN/caso.json  -> genera casos/NN/01.jpg ... 08.jpg (1080x1350)
 import json,sys,os
-from playwright.sync_api import sync_playwright
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:
+    sync_playwright=None
 from PIL import Image
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C=json.load(open(sys.argv[1]));OUT=os.path.dirname(os.path.abspath(sys.argv[1]))
@@ -55,10 +58,18 @@ S.append(frame(INK,'#fff',8,f'''<div class="h" style="position:absolute;left:80p
 <div class="b" style="position:absolute;left:80px;top:640px;width:880px;color:#CFCBC2">{K['texto']}</div>
 <div style="position:absolute;left:80px;top:830px;font-family:AB;font-size:104px">098 981 785</div>
 <div style="position:absolute;left:80px;top:990px;background:{TER};color:#fff;font-weight:800;font-size:24px;letter-spacing:4px;padding:12px 18px 11px">GUARDALO PARA CUANDO LO NECESITES</div>''',True))
-with sync_playwright() as p:
-    b=p.chromium.launch();pg=b.new_page(viewport={'width':1080,'height':1350})
-    for i,hh in enumerate(S,1):
-        open('/tmp/_c.html','w').write('<html><head>'+F+'</head><body>'+hh+'</body></html>');pg.goto('file:///tmp/_c.html');pg.wait_for_timeout(400)
-        pg.screenshot(path='/tmp/_c.png');Image.open('/tmp/_c.png').convert('RGB').save(f'{OUT}/{i:02d}.jpg',quality=90)
-    b.close()
+if sync_playwright:
+    with sync_playwright() as p:
+        b=p.chromium.launch();pg=b.new_page(viewport={'width':1080,'height':1350})
+        for i,hh in enumerate(S,1):
+            open('/tmp/_c.html','w').write('<html><head>'+F+'</head><body>'+hh+'</body></html>');pg.goto('file:///tmp/_c.html');pg.wait_for_timeout(400)
+            pg.screenshot(path='/tmp/_c.png');Image.open('/tmp/_c.png').convert('RGB').save(f'{OUT}/{i:02d}.jpg',quality=90)
+        b.close()
+else:  # sin playwright de Python: usa el de Node (sandbox de Higgsfield)
+    import subprocess
+    for i,hh in enumerate(S,1): open(f'/tmp/_c{i}.html','w').write('<html><head>'+F+'</head><body>'+hh+'</body></html>')
+    js="const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});for(let i=1;i<=8;i++){await p.goto('file:///tmp/_c'+i+'.html');await p.waitForTimeout(400);await p.screenshot({path:'/tmp/_c'+i+'.png'});}await b.close();})();"
+    open('/tmp/_shot.js','w').write(js)
+    subprocess.run(['node','/tmp/_shot.js'],check=True,env={**os.environ,'NODE_PATH':subprocess.run(['npm','root','-g'],capture_output=True,text=True).stdout.strip()})
+    for i in range(1,9): Image.open(f'/tmp/_c{i}.png').convert('RGB').save(f'{OUT}/{i:02d}.jpg',quality=90)
 print('ok',OUT)
